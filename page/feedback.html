@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0a1a">
+  <meta name="description" content="ثبت پیشنهاد و گزارش مشکل درباره Pouri GPT.">
+  <title>بازخورد و گزارش مشکل | Pouri GPT</title>
+  <link rel="stylesheet" href="../css/content-page.css">
+  <script src="../js/config.js" defer></script>
+  <script src="../js/api-client.js" defer></script>
+  <script src="../js/content-pages.js" defer></script>
+</head>
+<body>
+  <main class="content-page">
+    <header class="content-header">
+      <a class="brand" href="../index.html">Pouri GPT</a>
+      <a class="back-link" href="../index.html">بازگشت به گفتگو</a>
+    </header>
+
+    <article class="content-card">
+      <span class="eyebrow">صدای شما</span>
+      <h1>پیشنهاد یا مشکلی دارید؟</h1>
+      <p class="page-description">اگر بخشی از برنامه درست کار نمی‌کند یا ایده‌ای برای بهترشدن آن دارید، توضیح کوتاهی بنویسید تا بتوانید آن را در همین مرورگر نگه دارید.</p>
+
+      <form class="page-form" data-local-form="pouri_feedback">
+        <label>
+          نام
+          <input name="name" type="text" minlength="2" maxlength="70" autocomplete="name"
+                 placeholder="نام خود را وارد کنید" required>
+        </label>
+        <label>
+          ایمیل یا شماره تماس
+          <input name="contact" type="text" maxlength="120" autocomplete="email"
+                 placeholder="راهی برای پاسخ‌گویی به شما" required>
+        </label>
+        <label>
+          موضوع
+          <select name="topic" required>
+            <option value="پشتیبانی">پشتیبانی</option>
+            <option value="گزارش خطا">گزارش خطا</option>
+            <option value="پیشنهاد">پیشنهاد</option>
+            <option value="سایر">سایر</option>
+          </select>
+        </label>
+        <label>
+          متن پیام
+          <textarea name="message" minlength="10" maxlength="3000" rows="6"
+                    placeholder="جزئیات پیام خود را بنویسید..." required></textarea>
+        </label>
+        <p class="form-status" data-form-status aria-live="polite"></p>
+        <button class="primary-btn" type="submit">ثبت پیام</button>
+      </form>
+
+    </article>
+
+    <footer class="content-footer">Pouri GPT · آرازینو</footer>
+  </main>
+</body>
+</html>

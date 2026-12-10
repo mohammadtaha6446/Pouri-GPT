@@ -1,0 +1,140 @@
+.otp-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  
+  .otp-hint {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.6;
+  }
+  
+  .otp-hint strong {
+    color: var(--purple-light);
+    font-weight: 600;
+  }
+  
+  .otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    direction: ltr;
+  }
+  
+  .otp-inputs input {
+    width: 46px;
+    height: 54px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    background: var(--bg-input);
+    border: 1.5px solid rgba(168, 85, 247, 0.25);
+    border-radius: 12px;
+    outline: none;
+    transition: all var(--transition);
+    font-family: inherit;
+  }
+  
+  .otp-inputs input:focus {
+    border-color: var(--purple-primary);
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+    background: #2d2142;
+  }
+  
+  .otp-inputs input.invalid {
+    border-color: rgba(236, 72, 153, 0.7);
+    animation: shake 0.35s ease;
+  }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+  
+  .otp-demo {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px dashed rgba(168, 85, 247, 0.35);
+    border-radius: 10px;
+    padding: 8px;
+  }
+  
+  .otp-demo strong {
+    color: var(--purple-light);
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+  }
+  
+  .otp-error {
+    font-size: 0.8rem;
+    color: #f472b6;
+    text-align: center;
+    min-height: 1em;
+  }
+  
+  .otp-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+  }
+  
+  .otp-resend {
+    background: none;
+    border: none;
+    color: var(--purple-light);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 0;
+    transition: color var(--transition);
+  }
+  
+  .otp-resend:hover:not(:disabled) {
+    color: var(--pink);
+  }
+  
+  .otp-resend:disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  
+  .otp-timer {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+  
+  .input-wrap select {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  
+  .input-wrap select option {
+    background: var(--bg-card);
+    color: var(--text-primary);
+  }
+.otp-inputs input { box-sizing: border-box; }
+.otp-inputs input.invalid { border-color: #ec4899; }
+.otp-demo[hidden], .otp-inputs[hidden], .otp-actions[hidden] { display: none !important; }
+.reset-password-fields { display: flex; flex-direction: column; gap: 16px; }
+.otp-actions { gap: 12px; }
+.otp-timer { direction: rtl; }
+@media (max-width: 420px) {
+  .otp-inputs { gap: 5px; }
+  .otp-inputs input { width: min(12vw, 42px); height: 48px; }
+}

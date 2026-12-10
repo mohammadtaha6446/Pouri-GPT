@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   تأیید کد | Pouri GPT
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="../css/login.css" rel="stylesheet"/>
+  <link href="../css/opt.css" rel="stylesheet"/>
+ </head>
+ <body class="login-page">
+  <main class="login-card">
+   <div class="login-logo">
+    <div class="login-logo-icon">
+     <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+      <rect height="11" rx="2" width="18" x="3" y="11">
+      </rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4">
+      </path>
+     </svg>
+    </div>
+    <h1 class="login-title" id="pageTitle">
+     تأیید کد
+    </h1>
+    <p class="login-subtitle" id="pageSubtitle">
+     کد ۶ رقمی را وارد کنید.
+    </p>
+   </div>
+   <form autocomplete="off" class="login-form" id="otpForm" novalidate="">
+    <p class="otp-hint" id="otpHint">
+    </p>
+    <div class="otp-inputs" dir="ltr" id="otpInputs">
+     <input aria-label="رقم اول" autocomplete="one-time-code" inputmode="numeric" maxlength="1" type="text"/>
+     <input aria-label="رقم دوم" inputmode="numeric" maxlength="1" type="text"/>
+     <input aria-label="رقم سوم" inputmode="numeric" maxlength="1" type="text"/>
+     <input aria-label="رقم چهارم" inputmode="numeric" maxlength="1" type="text"/>
+     <input aria-label="رقم پنجم" inputmode="numeric" maxlength="1" type="text"/>
+     <input aria-label="رقم ششم" inputmode="numeric" maxlength="1" type="text"/>
+    </div>
+    <p class="otp-demo" id="otpDemo">
+     کد آزمایشی:
+     <strong id="otpDemoValue">
+     </strong>
+    </p>
+    <p aria-live="polite" class="form-error" id="formError" role="alert">
+    </p>
+    <div class="otp-actions">
+     <button class="otp-resend" disabled="" id="resendBtn" type="button">
+      ارسال دوباره کد
+     </button>
+     <span class="otp-timer" id="otpTimer">
+     </span>
+    </div>
+    <button class="login-btn" id="submitBtn" type="submit">
+     <span id="btnLabel">
+      تأیید و ادامه
+     </span>
+    </button>
+   </form>
+   <p class="signup-text" id="backWrap">
+    بازگشت به
+    <a href="./login.html">
+     ورود
+    </a>
+   </p>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/opt.js">
+  </script>
+ </body>
+</html>

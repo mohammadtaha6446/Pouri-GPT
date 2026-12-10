@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0a1a">
+  <meta name="description" content="ویرایش اطلاعات حساب کاربری Pouri GPT">
+  <title>ویرایش اطلاعات | Pouri GPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/opt.css">
+  <link rel="stylesheet" href="../css/account.css">
+  <script src="../js/auth-guard.js"></script>
+  <script>
+    if (!window.PouriAuth.requireSession()) {
+      document.documentElement.classList.add("auth-redirecting");
+    }
+  </script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/api-client.js" defer></script>
+  <script src="../js/edit-profile.js" defer></script>
+</head>
+<body>
+  <main class="account-page">
+    <header class="account-page-header">
+      <a class="account-brand" href="../index.html">Pouri GPT</a>
+      <a class="account-back" href="../index.html">بازگشت به گفتگو</a>
+    </header>
+
+    <section class="account-card">
+      <div class="account-heading">
+        <span class="account-kicker">حساب کاربری</span>
+        <h1>ویرایش اطلاعات</h1>
+        <p>برای محافظت از حساب، ابتدا باید مالکیت آن را تأیید کنید.</p>
+      </div>
+
+      <section class="verify-section" id="verifySection">
+        <div class="section-icon" aria-hidden="true">⌑</div>
+        <h2>تأیید هویت</h2>
+        <p class="section-description" id="verifyDescription">کد تأیید به راه ارتباطی ثبت‌شده در حساب شما ارسال می‌شود.</p>
+        <button class="account-primary-btn" id="requestCodeBtn" type="button">ارسال کد تأیید</button>
+
+        <div class="code-area" id="codeArea" hidden>
+          <label class="code-label">کد ۶ رقمی را وارد کنید</label>
+          <div class="otp-inputs" id="verificationInputs" dir="ltr" aria-label="کد تأیید">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم اول">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم دوم">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم سوم">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم چهارم">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم پنجم">
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="رقم ششم">
+          </div>
+          <p class="demo-code" id="demoCode" hidden></p>
+          <button class="account-primary-btn" id="verifyCodeBtn" type="button">تأیید و ادامه</button>
+        </div>
+      </section>
+
+      <form class="profile-form" id="profileForm" hidden>
+        <div class="verified-note"><span>✓</span> هویت شما تأیید شد. حالا می‌توانید اطلاعات حساب را تغییر دهید.</div>
+        <label>
+          نام و نام خانوادگی
+          <input id="profileName" name="name" type="text" minlength="3" maxlength="80" autocomplete="name" required>
+        </label>
+        <label>
+          ایمیل
+          <input id="profileEmail" name="email" type="email" maxlength="150" autocomplete="email" placeholder="name@example.com">
+        </label>
+        <label>
+          شماره موبایل
+          <input id="profilePhone" name="phone" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="09xxxxxxxxx">
+        </label>
+        <p class="field-help">حداقل یکی از دو راه ارتباطی ایمیل یا شماره موبایل باید تکمیل باشد. برای تغییر راه ارتباطی، بک‌اند باید مالکیت مقصد جدید را نیز تأیید کند.</p>
+        <p class="account-status" id="accountStatus" aria-live="polite"></p>
+        <div class="form-actions">
+          <a class="account-secondary-btn" href="../index.html">انصراف</a>
+          <button class="account-primary-btn" id="saveProfileBtn" type="submit">ذخیره تغییرات</button>
+        </div>
+      </form>
+
+      <p class="account-footnote">خروج از حساب، اطلاعات ثبت‌نامی شما را حذف نمی‌کند. حذف حساب فقط باید از مسیر جداگانه و با تأیید صریح انجام شود.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root {
+  --page-bg:#0f0a1a; --page-panel:#1a1229; --page-card:#231a35;
+  --page-input:#2a1f3d; --page-hover:#302344; --page-purple:#a855f7;
+  --page-purple-light:#c084fc; --page-pink:#ec4899; --page-text:#f3e8ff;
+  --page-muted:#b7a7d3; --page-border:rgba(192,132,252,.16);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; min-height:100vh; padding:30px 16px; direction:rtl;
+  color:var(--page-text); background:
+  radial-gradient(ellipse at 12% 8%,rgba(168,85,247,.16),transparent 34%),
+  radial-gradient(ellipse at 90% 88%,rgba(236,72,153,.09),transparent 32%),
+  var(--page-bg); font-family:Vazirmatn,Tahoma,sans-serif; line-height:1.85;
+}
+a { color:inherit; } button,input,select,textarea { font:inherit; }
+.content-page { width:min(900px,100%); margin:0 auto; }
+.content-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
+.brand { color:var(--page-text); text-decoration:none; font-size:1.25rem; font-weight:800; }
+.back-link { padding:8px 13px; color:var(--page-muted); border:1px solid var(--page-border); border-radius:11px; text-decoration:none; }
+.back-link:hover { color:var(--page-text); background:var(--page-hover); }
+.content-card { position:relative; overflow:hidden; padding:clamp(24px,5vw,48px); background:linear-gradient(145deg,rgba(35,26,53,.98),rgba(26,18,41,.98)); border:1px solid var(--page-border); border-radius:18px; box-shadow:0 18px 55px rgba(0,0,0,.32); }
+.content-card::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,var(--page-purple),var(--page-pink)); }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; margin-bottom:12px; color:var(--page-purple-light); font-size:.8rem; font-weight:700; }
+.eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--page-pink); }
+h1 { margin:0 0 12px; font-size:clamp(1.6rem,4vw,2.2rem); line-height:1.5; }
+h2 { margin:0 0 8px; font-size:1.08rem; }
+p { margin:0; color:var(--page-muted); }
+.page-description { max-width:720px; }
+.content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:28px; }
+.info-card { padding:18px; background:rgba(15,10,26,.34); border:1px solid var(--page-border); border-radius:14px; }
+.info-card p { font-size:.9rem; }
+.info-icon { display:grid; place-items:center; width:38px; height:38px; margin-bottom:12px; color:var(--page-purple-light); background:rgba(168,85,247,.13); border-radius:11px; }
+.steps { display:grid; gap:12px; margin:26px 0 0; padding:0; list-style:none; counter-reset:guide-step; }
+.steps li { position:relative; padding:17px 58px 17px 18px; background:rgba(15,10,26,.32); border:1px solid var(--page-border); border-radius:13px; counter-increment:guide-step; }
+.steps li::before { content:counter(guide-step); position:absolute; top:17px; right:16px; display:grid; place-items:center; width:28px; height:28px; color:white; background:linear-gradient(135deg,var(--page-purple),var(--page-pink)); border-radius:9px; font-weight:700; }
+.steps strong { display:block; margin-bottom:3px; }
+.steps span { color:var(--page-muted); font-size:.9rem; }
+.page-form { display:grid; gap:17px; margin-top:28px; }
+.page-form label { display:grid; gap:7px; font-size:.9rem; font-weight:600; }
+.page-form input,.page-form select,.page-form textarea { width:100%; padding:12px 14px; color:var(--page-text); background:var(--page-input); border:1px solid var(--page-border); border-radius:11px; outline:none; }
+.page-form input:focus,.page-form select:focus,.page-form textarea:focus { border-color:var(--page-purple); box-shadow:0 0 0 3px rgba(168,85,247,.13); }
+.page-form textarea { min-height:130px; resize:vertical; }
+.primary-btn { justify-self:start; min-width:150px; padding:11px 22px; color:white; background:linear-gradient(135deg,#7c3aed,#a855f7); border:0; border-radius:11px; font-weight:700; cursor:pointer; }
+.form-status { min-height:24px; font-size:.88rem; }
+.form-status.success { color:#86efac; } .form-status.error { color:#fda4af; }
+.form-note { padding:12px 14px; margin-top:18px; color:#d8c9ee; background:rgba(168,85,247,.09); border:1px solid var(--page-border); border-radius:11px; font-size:.84rem; }
+.content-footer { padding:22px 8px 0; color:#817197; text-align:center; font-size:.8rem; }
+@media(max-width:620px) { body{padding:20px 12px;} .content-header{align-items:flex-start;} .content-grid{grid-template-columns:1fr;} .content-card{padding:24px 18px;} .primary-btn{width:100%;} }

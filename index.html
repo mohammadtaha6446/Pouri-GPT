@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Pouri GPT | دستیار هوش مصنوعی
+  </title>
+  <script src="./js/auth-guard.js"></script>
+  <script>
+    if (!window.PouriAuth.requireSession()) {
+      document.documentElement.classList.add("auth-redirecting");
+    }
+  </script>
+  <style>
+    html.auth-redirecting body { visibility: hidden; }
+  </style>
+  <link href="./css/styles.css" rel="stylesheet"/>
+  <link href="./css/dialog.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="app">
+   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+     <div class="logo">
+      <div class="logo-icon">
+       <svg fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" stroke="url(#grad)" stroke-width="2">
+        </circle>
+        <circle cx="12" cy="12" fill="url(#grad)" r="4">
+        </circle>
+        <defs>
+         <lineargradient id="grad" x1="0%" x2="100%" y1="0%" y2="100%">
+          <stop offset="0%" stop-color="#a855f7">
+          </stop>
+          <stop offset="100%" stop-color="#ec4899">
+          </stop>
+         </lineargradient>
+        </defs>
+       </svg>
+      </div>
+      <span class="logo-text">
+       Pouri GPT
+      </span>
+     </div>
+     <button aria-label="بستن منو" class="close-sidebar" id="closeSidebar">
+      <svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20">
+       <path d="M18 6L6 18M6 6l12 12">
+       </path>
+      </svg>
+     </button>
+    </div>
+    <button class="new-chat-btn" id="newChatBtn">
+     <svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18">
+      <path d="M12 5v14M5 12h14">
+      </path>
+     </svg>
+     گفتگوی جدید
+    </button>
+    <div class="sidebar-section">
+     <div class="section-title">
+      امکانات
+     </div>
+     <nav class="nav-list">
+      <a class="nav-item active" data-view="chat" href="#">
+       <svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z">
+        </path>
+       </svg>
+       چت
+      </a>
+      <a class="nav-item" data-view="image" href="#" id="createImageBtn">
+       <svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18">
+        <rect height="18" rx="3" width="18" x="3" y="3">
+        </rect>
+        <circle cx="8.5" cy="8.5" r="1.5">
+        </circle>
+        <path d="m21 15-5-5L5 21">
+        </path>
+        <path d="M16 3v4M14 5h4">
+        </path>
+       </svg>
+       ساخت تصویر
+      </a>
+     </nav>
+    </div>
+    <div class="sidebar-section">
+     <div class="section-title">
+      فضاهای کاری
+     </div>
+     <nav class="nav-list">
+      <a class="nav-item" data-view="projects" href="#">
+       <svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z">
+        </path>
+       </svg>
+       پروژه جدید
+      </a>
+     </nav>
+    </div>
+    <div class="sidebar-section support-section">
+     <button aria-expanded="false" class="nav-item support-toggle" id="supportToggle" type="button">
+      <svg aria-hidden="true" class="support-main-icon" fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18">
+       <path d="M4 13v-2a8 8 0 0 1 16 0v2">
+       </path>
+       <path d="M4 13h3v6H6a2 2 0 0 1-2-2v-4Zm16 0h-3v6h1a2 2 0 0 0 2-2v-4Z">
+       </path>
+       <path d="M17 19a5 5 0 0 1-5 3h-1">
+       </path>
+      </svg>
+      <span>
+       معرفی و پشتیبانی
+      </span>
+      <svg aria-hidden="true" class="support-chevron" fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15">
+       <path d="m6 9 6 6 6-6">
+       </path>
+      </svg>
+     </button>
+     <nav class="nav-list support-submenu" hidden="" id="supportSubmenu">
+      <a class="nav-item" href="./page/about.html">
+       درباره ما
+      </a>
+      <a class="nav-item" href="./page/guide.html">
+       راهنمای استفاده
+      </a>
+      <a class="nav-item" href="./page/contact.html">
+       ارتباط با پشتیبانی
+      </a>
+      <a class="nav-item" href="./page/feedback.html">
+       بازخورد و گزارش مشکل
+      </a>
+     </nav>
+    </div>
+    <div class="sidebar-section history-section">
+     <div class="section-title">
+      تاریخچه چت
+     </div>
+     <div class="chat-history" id="chatHistory">
+      <!-- Chat items will be injected here -->
+     </div>
+    </div>
+   </aside>
+   <!-- Main Content -->
+   <main class="main">
+    <!-- Top Bar -->
+    <header class="topbar">
+     <button aria-label="منو" class="menu-btn" id="menuBtn">
+      <svg fill="none" height="22" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="22">
+       <line x1="3" x2="21" y1="12" y2="12">
+       </line>
+       <line x1="3" x2="21" y1="6" y2="6">
+       </line>
+       <line x1="3" x2="21" y1="18" y2="18">
+       </line>
+      </svg>
+     </button>
+     <div class="model-selector">
+      <select class="model-btn">
+       <option value="Pouri-GPT v1.0">
+        Pouri GPT v1.0
+       </option>
+       <option value="deepseek v2.1">
+        deepseek v2.1
+       </option>
+       <option value="chat-GPT v6.1">
+        chat GPT v6.1
+       </option>
+      </select>
+     </div>
+     <div class="topbar-actions">
+      <div class="account-menu-wrap">
+       <button aria-expanded="false" aria-haspopup="true" aria-controls="accountDropdown" class="action-btn account-menu-btn" id="accountMenuBtn" type="button">
+        <svg aria-hidden="true" viewbox="0 0 24 24">
+         <circle cx="12" cy="8" r="3.5"></circle>
+         <path d="M5 20c.7-3.3 3.2-5 7-5s6.3 1.7 7 5"></path>
+        </svg>
+        <span class="account-label">حساب کاربری</span>
+        <span class="account-chevron" aria-hidden="true">
+         <svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+        </span>
+       </button>
+       <div class="account-dropdown" id="accountDropdown" role="menu" aria-label="گزینه‌های حساب کاربری" hidden>
+        <button class="account-dropdown-item" data-account-action="edit" role="menuitem" type="button">
+         <span class="account-item-icon" aria-hidden="true">✎</span>
+         <span>ویرایش اطلاعات</span>
+        </button>
+        <button class="account-dropdown-item account-logout" data-account-action="logout" role="menuitem" type="button">
+         <span class="account-item-icon" aria-hidden="true">↪</span>
+         <span>خروج از حساب</span>
+        </button>
+       </div>
+      </div>
+      <button aria-label="تنظیمات" class="action-btn settings-btn" id="settingsBtn" title="تنظیمات" type="button">
+       <svg aria-hidden="true" viewbox="0 0 24 24">
+        <path d="M4 6h16M7 12h10M10 18h4">
+        </path>
+        <circle cx="8" cy="6" fill="currentColor" r="1.5">
+        </circle>
+        <circle cx="15" cy="12" fill="currentColor" r="1.5">
+        </circle>
+        <circle cx="12" cy="18" fill="currentColor" r="1.5">
+        </circle>
+       </svg>
+      </button>
+     </div>
+    </header>
+    <!-- Chat Area -->
+    <div class="chat-container" id="chatContainer">
+     <!-- Empty State (Welcome) -->
+     <div class="welcome-state" id="welcomeState">
+      <div class="orb-container">
+       <div class="orb">
+        <div class="orb-core">
+        </div>
+        <div class="orb-glow">
+        </div>
+        <div class="orb-ring">
+        </div>
+       </div>
+      </div>
+      <h1 class="welcome-title">
+       آماده ساختن چیزی جدید هستید؟
+      </h1>
+      <p class="welcome-subtitle">
+       هر چیزی بپرسید، ایده بدهید یا شروع به خلق کنید
+      </p>
+     </div>
+     <!-- Messages Area -->
+     <div class="messages" id="messages" style="display: none;">
+     </div>
+    </div>
+    <!-- Input Area -->
+    <div class="input-area">
+     <div class="input-wrapper">
+      <div class="input-box">
+       <textarea id="messageInput" maxlength="4000" placeholder="هر چیزی بپرسید..." rows="1"></textarea>
+       <div class="input-actions-right">
+        <input aria-label="انتخاب فایل" hidden="" id="fileInput" multiple="" type="file"/>
+        <button aria-label="پیوست فایل" class="input-action" id="attachBtn" title="پیوست فایل" type="button">
+         <svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18">
+          <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+          </path>
+         </svg>
+        </button>
+        <button aria-label="ارسال پیام" class="send-btn" disabled="" id="sendBtn" title="ارسال" type="button">
+         <svg fill="none" height="18" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24" width="18">
+          <line x1="12" x2="12" y1="19" y2="5">
+          </line>
+          <polyline points="5 12 12 5 19 12">
+          </polyline>
+         </svg>
+        </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div>
+  <section aria-labelledby="settingsTitle" aria-modal="true" class="settings-modal" hidden="" id="settingsModal" role="dialog">
+   <div class="settings-backdrop" data-close-settings="">
+   </div>
+   <div class="settings-panel">
+    <div class="settings-heading">
+     <div>
+      <h2 id="settingsTitle">
+       تنظیمات برنامه
+      </h2>
+      <p>
+       شخصی&zwnj;سازی محیط و مدیریت اطلاعات
+      </p>
+     </div>
+     <button aria-label="بستن" class="icon-close" data-close-settings="" type="button">
+      &times;
+     </button>
+    </div>
+    <div class="settings-group">
+     <label class="setting-row">
+      <span>
+       <strong>
+        حالت نمایش
+       </strong>
+       <small>
+        انتخاب پوسته روشن یا تاریک
+       </small>
+      </span>
+      <select id="themeSelect">
+       <option value="dark">
+        تاریک
+       </option>
+       <option value="light">
+        روشن
+       </option>
+      </select>
+     </label>
+     <label class="setting-row">
+      <span>
+       <strong>
+        زبان برنامه
+       </strong>
+       <small>
+        زبان رابط کاربری
+       </small>
+      </span>
+      <select id="languageSelect">
+       <option value="fa">
+        فارسی
+       </option>
+       <option value="en">
+        English
+       </option>
+      </select>
+     </label>
+    </div>
+    <div class="settings-group">
+     <label class="setting-row privacy-row">
+      <span>
+       <strong>
+        ذخیره گفتگوها در این مرورگر
+       </strong>
+       <small>
+        با خاموش&zwnj;کردن این گزینه، گفتگوها و پروژه‌های ذخیره‌شده این مرورگر نیز پاک می&zwnj;شوند.
+       </small>
+      </span>
+      <input checked="" id="privacySaveToggle" type="checkbox"/>
+     </label>
+     <button class="setting-link" data-setting-action="privacy-info" type="button">
+      اطلاعات حریم خصوصی
+      <span>
+       &rsaquo;
+      </span>
+     </button>
+     <button class="setting-link" data-setting-action="chats" type="button">
+      مدیریت گفتگوها
+      <span>
+       &rsaquo;
+      </span>
+     </button>
+    </div>
+    <p class="settings-note">
+     تنظیمات این نسخه روی همین مرورگر ذخیره می&zwnj;شوند.
+    </p>
+   </div>
+  </section>
+  <script src="./js/config.js">
+  </script>
+  <script src="./js/api-client.js">
+  </script>
+  <script src="./js/dialog.js">
+  </script>
+  <script src="./js/app.js">
+  </script>
+ </body>
+</html>

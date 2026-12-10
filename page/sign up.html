@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <script src="../js/auth-guard.js"></script>
+  <script>
+    window.PouriAuth.keepGuestsOutOfAuthPages();
+  </script>
+  <title>
+   ثبت&zwnj;نام | Pouri GPT
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="../css/sign up.css" rel="stylesheet"/>
+ </head>
+ <body class="login-page">
+  <main class="login-card">
+   <div class="login-logo">
+    <div class="login-logo-icon">
+     <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+      <path d="M12 2 3 7v10l9 5 9-5V7l-9-5z">
+      </path>
+      <path d="M12 22V12M3 7l9 5 9-5">
+      </path>
+     </svg>
+    </div>
+    <h1 class="login-title">
+     ساخت حساب جدید
+    </h1>
+    <p class="login-subtitle" id="signupSubtitle">
+     اطلاعات خود را برای ساخت حساب وارد کنید.
+    </p>
+   </div>
+   <form class="login-form" id="signupForm" novalidate="">
+    <div class="field">
+     <label for="name">
+      نام و نام خانوادگی
+     </label>
+     <div class="input-wrap">
+      <input autocomplete="name" id="name" placeholder="نام شما" required="" type="text"/>
+     </div>
+    </div>
+    <div class="field">
+     <label for="method">
+      روش ثبت&zwnj;نام
+     </label>
+     <div class="input-wrap">
+      <select id="method">
+       <option value="email">
+        ایمیل
+       </option>
+       <option value="phone">
+        شماره موبایل
+       </option>
+      </select>
+     </div>
+    </div>
+    <div class="field" id="emailField">
+     <label for="email">
+      ایمیل
+     </label>
+     <div class="input-wrap">
+      <input autocomplete="email" id="email" placeholder="you@example.com" type="email"/>
+     </div>
+    </div>
+    <div class="field" hidden="" id="phoneField">
+     <label for="phone">
+      شماره موبایل
+     </label>
+     <div class="input-wrap">
+      <input autocomplete="tel" id="phone" inputmode="numeric" placeholder="09123456789" type="tel"/>
+     </div>
+    </div>
+    <div class="field" id="passField">
+     <label for="password">
+      رمز عبور
+     </label>
+     <div class="input-wrap">
+      <input autocomplete="new-password" id="password" placeholder="حداقل ۸ کاراکتر" type="password"/>
+     </div>
+    </div>
+    <div class="field" id="confirmField">
+     <label for="confirm">
+      تکرار رمز عبور
+     </label>
+     <div class="input-wrap">
+      <input autocomplete="new-password" id="confirm" placeholder="رمز عبور را دوباره وارد کنید" type="password"/>
+     </div>
+    </div>
+    <p aria-live="polite" class="form-error" id="formError" role="alert">
+    </p>
+    <button class="login-btn" id="submitBtn" type="submit">
+     <span id="btnLabel">
+      ادامه و دریافت کد
+     </span>
+    </button>
+   </form>
+   <p class="signup-text">
+    قبلاً ثبت&zwnj;نام کرده&zwnj;اید؟
+    <a href="./login.html">
+     وارد شوید
+    </a>
+   </p>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/sign up.js">
+  </script>
+ </body>
+</html>

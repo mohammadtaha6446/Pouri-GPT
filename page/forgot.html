@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   بازیابی رمز | Pouri GPT
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="../css/forget.css" rel="stylesheet"/>
+ </head>
+ <body class="login-page">
+  <main class="login-card">
+   <div class="login-logo">
+    <div class="login-logo-icon">
+     <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+      <rect height="11" rx="2" width="18" x="3" y="11">
+      </rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4">
+      </path>
+     </svg>
+    </div>
+    <h1 class="login-title" id="pageTitle">
+     بازیابی رمز عبور
+    </h1>
+    <p class="login-subtitle" id="pageSubtitle">
+     ایمیل یا شماره موبایل حساب خود را وارد کنید.
+    </p>
+   </div>
+   <form class="login-form" id="forgotForm" novalidate="">
+    <div class="field" id="identifierField">
+     <label for="identifier">
+      ایمیل یا شماره موبایل
+     </label>
+     <div class="input-wrap">
+      <input autocomplete="username" id="identifier" placeholder="ایمیل یا 09xxxxxxxxx" type="text"/>
+     </div>
+    </div>
+    <p aria-live="polite" class="form-error" id="formError" role="alert">
+    </p>
+    <button class="login-btn" id="submitBtn" type="submit">
+     <span id="btnLabel">
+      ادامه و دریافت کد
+     </span>
+    </button>
+   </form>
+   <p class="signup-text" id="backText">
+    رمزتان را به خاطر آوردید؟
+    <a href="./login.html">
+     بازگشت به ورود
+    </a>
+   </p>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/forget.js">
+  </script>
+ </body>
+</html>

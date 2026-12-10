@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <script src="../js/auth-guard.js"></script>
+  <script>
+    window.PouriAuth.keepGuestsOutOfAuthPages();
+  </script>
+  <title>
+   ورود | Pouri GPT
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="../css/login.css" rel="stylesheet"/>
+ </head>
+ <body class="login-page">
+  <main class="login-card">
+   <div class="login-logo">
+    <div class="login-logo-icon">
+     <svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+      <path d="M12 2 3 7v10l9 5 9-5V7l-9-5z">
+      </path>
+      <path d="M12 22V12M3 7l9 5 9-5">
+      </path>
+     </svg>
+    </div>
+    <h1 class="login-title" id="pageTitle">
+     خوش آمدید
+    </h1>
+    <p class="login-subtitle">
+     برای ادامه وارد حساب خود شوید.
+    </p>
+   </div>
+   <form class="login-form" id="loginForm" novalidate="">
+    <div class="field">
+     <label for="identifier">
+      ایمیل یا شماره موبایل
+     </label>
+     <div class="input-wrap">
+      <input autocomplete="username" id="identifier" placeholder="ایمیل یا 09xxxxxxxxx" type="text"/>
+     </div>
+    </div>
+    <div class="field" id="passField">
+     <label for="password">
+      رمز عبور
+     </label>
+     <div class="input-wrap">
+      <input autocomplete="current-password" id="password" placeholder="رمز عبور" type="password"/>
+      <button aria-label="نمایش رمز" class="toggle-password" data-target="password" type="button">
+       ◉
+      </button>
+     </div>
+    </div>
+    <div class="login-options" id="optionsRow">
+     <label class="remember">
+      <input id="remember" type="checkbox"/>
+      <span>
+       مرا به خاطر بسپار
+      </span>
+     </label>
+     <a class="forgot-link" href="./forgot.html">
+      فراموشی رمز؟
+     </a>
+    </div>
+    <p aria-live="polite" class="form-error" id="formError" role="alert">
+    </p>
+    <button class="login-btn" id="submitBtn" type="submit">
+     <span id="btnLabel">
+      ورود به حساب
+     </span>
+    </button>
+   </form>
+   <p class="signup-text">
+    حساب ندارید؟
+    <a href="./sign up.html">
+     ثبت&zwnj;نام کنید
+    </a>
+   </p>
+  </main>
+  <script src="../js/config.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/login.js">
+  </script>
+ </body>
+</html>
